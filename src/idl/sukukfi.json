@@ -1,0 +1,365 @@
+{
+    "version": "0.1.0",
+    "name": "sukukfi",
+    "instructions": [
+        {
+            "name": "initializeVenture",
+            "accounts": [
+                {
+                    "name": "venture",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "ownerProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "owner",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "fundingGoal",
+                    "type": "u64"
+                },
+                {
+                    "name": "profitSharePercentage",
+                    "type": "u8"
+                },
+                {
+                    "name": "durationMonths",
+                    "type": "u8"
+                },
+                {
+                    "name": "ventureBump",
+                    "type": "u8"
+                }
+            ]
+        },
+        {
+            "name": "fundVenture",
+            "accounts": [
+                {
+                    "name": "venture",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "backer",
+                    "isMut": false,
+                    "isSigner": true
+                },
+                {
+                    "name": "backerUsdc",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "ventureUsdc",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "tokenProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "amount",
+                    "type": "u64"
+                }
+            ]
+        },
+        {
+            "name": "reportProfit",
+            "accounts": [
+                {
+                    "name": "venture",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "ownerProfile",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "owner",
+                    "isMut": false,
+                    "isSigner": true
+                }
+            ],
+            "args": [
+                {
+                    "name": "profitAmount",
+                    "type": "u64"
+                },
+                {
+                    "name": "verificationHash",
+                    "type": {
+                        "array": [
+                            "u8",
+                            32
+                        ]
+                    }
+                },
+                {
+                    "name": "month",
+                    "type": "u8"
+                }
+            ]
+        },
+        {
+            "name": "flagSuspiciousActivity",
+            "accounts": [
+                {
+                    "name": "flag",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "venture",
+                    "isMut": true,
+                    "isSigner": false
+                },
+                {
+                    "name": "reporter",
+                    "isMut": true,
+                    "isSigner": true
+                },
+                {
+                    "name": "systemProgram",
+                    "isMut": false,
+                    "isSigner": false
+                }
+            ],
+            "args": [
+                {
+                    "name": "reason",
+                    "type": "string"
+                },
+                {
+                    "name": "evidenceHash",
+                    "type": {
+                        "array": [
+                            "u8",
+                            32
+                        ]
+                    }
+                }
+            ]
+        }
+    ],
+    "accounts": [
+        {
+            "name": "Venture",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "owner",
+                        "type": "publicKey"
+                    },
+                    {
+                        "name": "fundingGoal",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "profitSharePercentage",
+                        "type": "u8"
+                    },
+                    {
+                        "name": "durationMonths",
+                        "type": "u8"
+                    },
+                    {
+                        "name": "amountRaised",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "trustLevel",
+                        "type": "u8"
+                    },
+                    {
+                        "name": "status",
+                        "type": {
+                            "defined": "VentureStatus"
+                        }
+                    },
+                    {
+                        "name": "createdAt",
+                        "type": "i64"
+                    },
+                    {
+                        "name": "bump",
+                        "type": "u8"
+                    },
+                    {
+                        "name": "maxFundingLimit",
+                        "type": "u64"
+                    },
+                    {
+                        "name": "flagCount",
+                        "type": "u8"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "OwnerProfile",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "owner",
+                        "type": "publicKey"
+                    },
+                    {
+                        "name": "trustLevel",
+                        "type": "u8"
+                    },
+                    {
+                        "name": "successfulReports",
+                        "type": "u32"
+                    },
+                    {
+                        "name": "failedReports",
+                        "type": "u32"
+                    },
+                    {
+                        "name": "totalVentures",
+                        "type": "u32"
+                    },
+                    {
+                        "name": "createdAt",
+                        "type": "i64"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "Flag",
+            "type": {
+                "kind": "struct",
+                "fields": [
+                    {
+                        "name": "venture",
+                        "type": "publicKey"
+                    },
+                    {
+                        "name": "reporter",
+                        "type": "publicKey"
+                    },
+                    {
+                        "name": "reason",
+                        "type": "string"
+                    },
+                    {
+                        "name": "evidenceHash",
+                        "type": {
+                            "array": [
+                                "u8",
+                                32
+                            ]
+                        }
+                    },
+                    {
+                        "name": "timestamp",
+                        "type": "i64"
+                    },
+                    {
+                        "name": "status",
+                        "type": {
+                            "defined": "FlagStatus"
+                        }
+                    }
+                ]
+            }
+        }
+    ],
+    "types": [
+        {
+            "name": "VentureStatus",
+            "type": {
+                "kind": "enum",
+                "variants": [
+                    {
+                        "name": "Active"
+                    },
+                    {
+                        "name": "FullyFunded"
+                    },
+                    {
+                        "name": "UnderReview"
+                    },
+                    {
+                        "name": "Suspended"
+                    },
+                    {
+                        "name": "Completed"
+                    }
+                ]
+            }
+        },
+        {
+            "name": "FlagStatus",
+            "type": {
+                "kind": "enum",
+                "variants": [
+                    {
+                        "name": "UnderReview"
+                    },
+                    {
+                        "name": "Approved"
+                    },
+                    {
+                        "name": "Rejected"
+                    }
+                ]
+            }
+        }
+    ],
+    "errors": [
+        {
+            "code": 6000,
+            "name": "VentureNotActive",
+            "msg": "Venture is not active"
+        },
+        {
+            "code": 6001,
+            "name": "ExceedsFundingGoal",
+            "msg": "Funding goal exceeded"
+        },
+        {
+            "code": 6002,
+            "name": "Unauthorized",
+            "msg": "Unauthorized access"
+        },
+        {
+            "code": 6003,
+            "name": "VentureNotFullyFunded",
+            "msg": "Venture not fully funded"
+        },
+        {
+            "code": 6004,
+            "name": "InvalidMonth",
+            "msg": "Invalid month"
+        },
+        {
+            "code": 6005,
+            "name": "MonthAlreadyReported",
+            "msg": "Month already reported"
+        }
+    ]
+}
